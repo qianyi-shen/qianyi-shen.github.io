@@ -38,11 +38,11 @@ Results will be published after the paper is accepted and the R&D project is no 
 
 <div class="archive__item-excerpt" markdown="1">
 
-**Overview.** A survey of learning-based motion control for intelligent vehicles from a closed-loop control perspective. The review organizes the field into Model Learning, Policy Learning, and Safety Constraint Learning, examining their roles in control design and the evidence needed to assess performance and safety.
+**Overview.** A review of how Model Learning, Policy Learning, and Safety Constraint Learning support electric vehicle motion control, with attention to performance, safety, and onboard computation.
 
 **Results & Demonstrations.**
 
-A survey paper [*Learning-Based Motion Control for Intelligent Vehicles: A Taxonomy from a Closed-Loop Control Perspective*]({{ base_path }}/publication/survey-lbc) has been submitted to *IEEE Transactions on Intelligent Transportation Systems*.
+A survey paper [*Learning-Based Motion Control for Electric Vehicles: A Review from a Closed-Loop Control Perspective*]({{ base_path }}/publication/survey-lbc) has been submitted to *IEEE Transactions on Transportation Electrification*.
 
 </div>
 
