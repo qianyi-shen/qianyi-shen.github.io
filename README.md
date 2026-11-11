@@ -17,3 +17,10 @@ The site is built with [Academic Pages](https://academicpages.github.io/) and
 ## Credits
 
 The site builds on Academic Pages, which is based on Minimal Mistakes.
+
+## License
+
+Code is released under the [MIT License](LICENSE). Site text and photographs
+are © 2026 Qianyi Shen and licensed under
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) unless
+otherwise noted. Third-party components retain their original licenses.

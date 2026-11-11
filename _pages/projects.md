@@ -18,13 +18,13 @@ description: "Research in learning-based vehicle motion control, state estimatio
 
 <div class="archive__item-excerpt" markdown="1">
 
-**Overview.** A novel End-to-End RL-based vehicle motion control framework, motivated by [AC-MPC](https://ieeexplore.ieee.org/abstract/document/11301631), featuring a self-evolving, differentiable, and interpretable end-to-end control architecture. The word "GRIP-MPC" is an abbreviation of *Guided Recurrent Inference Policy for Model Predictive Control*.
+**Overview.** This project develops a novel end-to-end RL-based vehicle motion control framework, motivated by [AC-MPC](https://ieeexplore.ieee.org/abstract/document/11301631), with a self-evolving, differentiable, and interpretable end-to-end control architecture. GRIP-MPC stands for *Guided Recurrent Inference Policy for Model Predictive Control*.
 
 **Results & Demonstrations.**
 
-This project is sponsored mainly by Dongfeng Automobile Company.
+This project is primarily funded by Dongfeng Automobile Company.
 
-Results will be published after the paper is accepted and the R&D project is no longer subject to the NDA.
+Results will be published once the paper is accepted and the NDA no longer applies to the R&D project.
 
 </div>
 
@@ -38,7 +38,7 @@ Results will be published after the paper is accepted and the R&D project is no 
 
 <div class="archive__item-excerpt" markdown="1">
 
-**Overview.** A review of how Model Learning, Policy Learning, and Safety Constraint Learning support electric vehicle motion control, with attention to performance, safety, and onboard computation.
+**Overview.** This project reviews how Model Learning, Policy Learning, and Safety Constraint Learning support electric vehicle motion control, with attention to performance, safety, and onboard computation.
 
 **Results & Demonstrations.**
 

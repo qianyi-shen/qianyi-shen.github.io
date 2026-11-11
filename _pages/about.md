@@ -60,10 +60,10 @@ My research is driven by a long-standing interest in **automobiles** and **motor
 - **2025.09 – Present · Ph.D.**, [Tongji University](https://www.tongji.edu.cn/), Shanghai, China.
   - Control Science and Engineering
   - Supervisor: [Prof. Jie Chen](https://www.tongji.edu.cn/info/1136/21221.htm) (IEEE Fellow)
-  - Also collaborate with [Prof. Hong Chen](https://see.tongji.edu.cn/info/1376/10290.htm) (IEEE Fellow) and [Assoc. Prof. Lin Zhang](https://faculty.tongji.edu.cn/zhanglin123456/zh_CN/index.htm)
+  - I also collaborate with [Prof. Hong Chen](https://see.tongji.edu.cn/info/1376/10290.htm) (IEEE Fellow) and [Assoc. Prof. Lin Zhang](https://faculty.tongji.edu.cn/zhanglin123456/zh_CN/index.htm).
 - **2021.09 – 2025.06 · B.Eng.**, [Jiangnan University](https://www.jiangnan.edu.cn/), Wuxi, China.
-  - School of Automation and Intelligent Science. Supervisor: [Prof. Ziyun Wang](https://iot.jiangnan.edu.cn/info/1141/3583.htm).
-  - Honors School, 2022.06 – 2025.06. Supervisor: [Prof. Yan Wang](https://iot.jiangnan.edu.cn/info/1141/3534.htm).
+  - I studied at the School of Automation and Intelligent Science under [Prof. Ziyun Wang](https://iot.jiangnan.edu.cn/info/1141/3583.htm).
+  - I was also a member of the Honors School (2022.06 – 2025.06), under the supervision of [Prof. Yan Wang](https://iot.jiangnan.edu.cn/info/1141/3534.htm).
 
 </div>
 

@@ -14,4 +14,4 @@ slides_label: 'Poster (English)'
 
 We review learning-based motion control for electric vehicles through three closed-loop roles: Model Learning for prediction, Policy Learning for command generation, and Safety Constraint Learning for constraint handling.
 
-The review assesses control performance, safety and robustness, real-time feasibility, and interpretability and verifiability. It also discusses physical structure, computation across training and execution, integrated design, and adaptation across vehicles and operating conditions.
+The review assesses control performance; safety and robustness; real-time feasibility; and interpretability and verifiability. It also discusses physical structure, computation across training and execution, integrated design, and adaptation across vehicles and operating conditions.

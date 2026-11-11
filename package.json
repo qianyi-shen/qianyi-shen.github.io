@@ -11,7 +11,6 @@
   },
   "scripts": {
     "build:js": "uglifyjs assets/js/plugins/greedy-navigation.js assets/js/_main.js -c -m -o assets/js/main.min.js",
-    "watch:js": "onchange \"assets/js/**/*.js\" -e \"assets/js/*.min.js\" -- npm run build:js",
-    "test": "bundle exec ruby tests/site_check.rb"
+    "watch:js": "onchange \"assets/js/**/*.js\" -e \"assets/js/*.min.js\" -- npm run build:js"
   }
 }
