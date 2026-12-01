@@ -23,7 +23,6 @@
   }
 
   &__inner-wrap {
-    @include clearfix;
     max-width: var(--editorial-shell-width);
     margin: 0 auto;
     padding: 0.5rem var(--editorial-gutter);
@@ -44,7 +43,6 @@
   ul {
     margin: 0;
     padding: 0;
-    clear: both;
     list-style-type: none;
   }
 }

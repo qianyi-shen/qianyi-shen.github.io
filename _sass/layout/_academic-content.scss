@@ -44,10 +44,20 @@
   }
 }
 
+.gallery-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin-bottom: 1rem;
+  font-size: var(--editorial-small-size);
+
+  a { padding-block: 0.25rem; }
+}
+
 .academic-gallery .gallery-section {
   margin-top: calc(var(--editorial-section-gap) + 1rem);
 
-  &:first-child {
+  &:first-of-type {
     margin-top: 0;
   }
 
@@ -234,7 +244,7 @@
   line-height: 1.2;
 }
 
-@include breakpoint(max-width $small) {
+@media (max-width: $small) {
   .gallery-grid {
     grid-template-columns: 1fr;
   }

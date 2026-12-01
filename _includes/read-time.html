@@ -41,7 +41,9 @@
   {% assign minutes = latin_minutes | plus: cjk_minutes | plus: extra_minutes | ceil %}
 {% endif %}
 
-{% if minutes < 1 %}
+{% if forced_minutes > 0 and reading_item.read_time_source %}
+  Full guide on {{ reading_item.read_time_source | escape }} · {{ minutes }} min
+{% elsif minutes < 1 %}
   {{ site.data.ui-text[site.locale].less_than | default: "less than" }} 1 {{ minute_read_singular }}
 {% elsif minutes == 1 %}
   1 {{ minute_read_singular }}

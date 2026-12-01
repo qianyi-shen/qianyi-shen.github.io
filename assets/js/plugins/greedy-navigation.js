@@ -8,12 +8,13 @@
   const hiddenLinks = nav.querySelector('.hidden-links');
   const themeToggle = document.getElementById('theme-toggle');
   const masthead = document.querySelector('.masthead');
+  const currentItem = visibleLinks.querySelector('.selected') || visibleLinks.querySelector('.persist');
   const breaks = [];
 
-  const closeNav = () => {
-    hiddenLinks.classList.add('hidden');
-    button.classList.remove('close');
-    button.setAttribute('aria-expanded', 'false');
+  const setNavOpen = (open) => {
+    hiddenLinks.classList.toggle('hidden', !open);
+    button.classList.toggle('close', open);
+    button.setAttribute('aria-expanded', String(open));
   };
 
   const availableSpace = (showButton) => {
@@ -24,25 +25,26 @@
 
   const updateNav = () => {
     const focusedElement = document.activeElement;
-    let showButton = !button.classList.contains('hidden');
+    const showButton = !button.classList.contains('hidden');
     if (visibleLinks.getBoundingClientRect().width > availableSpace(showButton)) {
       button.classList.remove('hidden');
       while (visibleLinks.getBoundingClientRect().width > availableSpace(true)) {
-        const link = visibleLinks.lastElementChild;
-        if (!link || link.classList.contains('persist')) break;
-        breaks.push(visibleLinks.getBoundingClientRect().width);
+        const last = visibleLinks.lastElementChild;
+        const link = last === currentItem ? last?.previousElementSibling : last;
+        if (!link) break;
+        // The current section can stay to the right of an item we collapse.
+        breaks.push({ width: visibleLinks.getBoundingClientRect().width, next: link.nextElementSibling });
         hiddenLinks.prepend(link);
       }
     } else {
-      while (breaks.length && availableSpace(breaks.length > 1) > breaks[breaks.length - 1]) {
-        visibleLinks.append(hiddenLinks.firstElementChild);
-        breaks.pop();
+      while (breaks.length && availableSpace(breaks.length > 1) >= breaks[breaks.length - 1].width) {
+        visibleLinks.insertBefore(hiddenLinks.firstElementChild, breaks.pop().next);
       }
     }
 
     if (!breaks.length) {
       button.classList.add('hidden');
-      closeNav();
+      setNavOpen(false);
     }
     // Moving a focused link can blur it, or place it inside the closed menu.
     if (nav.contains(focusedElement)) {
@@ -74,25 +76,32 @@
     window.addEventListener('orientationchange', scheduleNav);
   }
 
-  button.addEventListener('click', () => {
+  button.addEventListener('click', (event) => {
     const open = button.getAttribute('aria-expanded') !== 'true';
-    hiddenLinks.classList.toggle('hidden', !open);
-    button.classList.toggle('close', open);
-    button.setAttribute('aria-expanded', String(open));
+    setNavOpen(open);
+    if (open && event.detail === 0) hiddenLinks.querySelector('a')?.focus();
+  });
+  nav.addEventListener('focusout', () => {
+    if (hiddenLinks.classList.contains('hidden')) return;
+    // Resizing may move a link and restore its focus within the same frame.
+    requestAnimationFrame(() => {
+      const focus = document.activeElement;
+      if (focus !== button && !hiddenLinks.contains(focus)) setNavOpen(false);
+    });
   });
   nav.addEventListener('click', (event) => {
-    if (event.target.closest('a[href]')) closeNav();
+    if (event.target.closest('a[href]')) setNavOpen(false);
   });
   window.addEventListener('pageshow', () => {
-    closeNav();
+    setNavOpen(false);
     scheduleNav();
   });
   document.addEventListener('click', (event) => {
-    if (!nav.contains(event.target)) closeNav();
+    if (!nav.contains(event.target)) setNavOpen(false);
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
-      closeNav();
+      setNavOpen(false);
       button.focus();
     }
   });

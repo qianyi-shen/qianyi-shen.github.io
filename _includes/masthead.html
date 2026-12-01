@@ -2,8 +2,7 @@
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        <button class="hidden" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav-overflow"><span class="navicon"></span></button>
+      <nav id="site-nav" class="greedy-nav" aria-label="Main navigation">
         <ul class="visible-links">
           {% for link in site.data.navigation.main %}
             {% assign nav_selected = false %}
@@ -23,8 +22,9 @@
             </li>
           {% endfor %}
         </ul>
+        <button class="hidden" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav-overflow"><span class="navicon"></span></button>
         <ul id="site-nav-overflow" class="hidden-links hidden"></ul>
-        <div id="theme-toggle" class="masthead__theme-control">
+        <div id="theme-toggle">
           <a role="button" tabindex="0" aria-label="Dark theme" aria-pressed="false"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true" title="toggle theme"></i></a>
         </div>
       </nav>

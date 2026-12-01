@@ -100,9 +100,6 @@ const updateVisitCount = () => {
    ========================================================================== */
 
 (() => {
-  // SCSS SETTINGS - These should be the same as the settings in the relevant files 
-  const scssLarge = 925;  // pixels, from /_sass/_themes.scss
-
   updateVisitCount();
 
   // If the user hasn't chosen a theme, follow the OS preference
@@ -124,12 +121,20 @@ const updateVisitCount = () => {
     }
   });
 
-  // Native button activation supports both Enter and Space.
-  const wechatButton = document.querySelector('.author__wechat-trigger');
-  const wechatPopover = document.getElementById('wechat-qr');
+  const contactButton = document.querySelector('.author__contact-toggle');
+  const contactLinks = document.getElementById('author-links');
+  if (!contactButton || !contactLinks) return;
+
+  const contactWrapper = contactButton.closest('.author__urls-wrapper');
+  const scssLarge = '57.8125em'; // Matches $large in _sass/_themes.scss.
+  const desktopContact = window.matchMedia(`(min-width: ${scssLarge})`);
+  const wechatRow = contactLinks.querySelector('.author__wechat');
+  const wechatButton = wechatRow?.querySelector('.author__wechat-trigger');
+  const wechatPopover = wechatRow?.querySelector('#wechat-qr');
   let wechatPinned = false;
+
   const setWechatOpen = (open) => {
-    if (!wechatButton || !wechatPopover) return;
+    if (!wechatButton || !wechatPopover || wechatPopover.hidden === !open) return;
     if (open) {
       const image = wechatPopover.querySelector('img[data-src]');
       if (image) {
@@ -142,8 +147,15 @@ const updateVisitCount = () => {
     wechatButton.setAttribute('aria-expanded', String(open));
     wechatPopover.hidden = !open;
   };
+
+  const setContactOpen = (open) => {
+    if (!open) setWechatOpen(false);
+    if (contactWrapper.classList.contains('is-open') === open) return;
+    contactWrapper.classList.toggle('is-open', open);
+    contactButton.setAttribute('aria-expanded', String(open));
+  };
+
   if (wechatButton && wechatPopover) {
-    const wechatRow = wechatButton.closest('.author__wechat');
     wechatButton.addEventListener('click', () => {
       // A click keeps a hover preview open; the next click closes it.
       wechatPinned = !wechatPinned;
@@ -155,54 +167,42 @@ const updateVisitCount = () => {
     wechatRow.addEventListener('pointerleave', () => {
       if (!wechatPinned && !wechatRow.contains(document.activeElement)) setWechatOpen(false);
     });
-    wechatRow.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !wechatPopover.hidden) {
-        event.preventDefault();
-        event.stopPropagation();
-        setWechatOpen(false);
-      }
-    });
-    wechatRow.addEventListener('focusout', (event) => {
-      if (!wechatRow.contains(event.relatedTarget)) setWechatOpen(false);
-    });
-    document.addEventListener('click', (event) => {
-      if (!wechatRow.contains(event.target)) setWechatOpen(false);
-    });
   }
 
-  // Contact links: CSS owns the breakpoint; JS only owns the expanded state.
-  const contactButton = document.querySelector('.author__contact-toggle');
-  const contactLinks = document.getElementById('author-links');
-  if (contactButton && contactLinks) {
-    const contactWrapper = contactButton.closest('.author__urls-wrapper');
-    const desktopContact = window.matchMedia('(min-width: ' + (scssLarge / 16) + 'em)');
-    const setContactOpen = (open, restoreFocus) => {
-      contactWrapper.classList.toggle('is-open', open);
-      contactButton.setAttribute('aria-expanded', String(open));
-      if (!open) setWechatOpen(false);
-      if (restoreFocus) contactButton.focus();
-    };
-    contactButton.addEventListener('click', () => {
-      setContactOpen(contactButton.getAttribute('aria-expanded') !== 'true');
-    });
-    contactWrapper.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !desktopContact.matches) {
-        event.preventDefault();
-        setContactOpen(false, true);
-      }
-    });
-    document.addEventListener('click', (event) => {
-      if (!contactWrapper.contains(event.target)) setContactOpen(false);
-    });
-    contactWrapper.addEventListener('focusout', (event) => {
-      if (!contactWrapper.contains(event.relatedTarget)) setContactOpen(false);
-    });
-    desktopContact.addEventListener('change', () => {
-      const activeLink = contactLinks.contains(document.activeElement);
-      const activeButton = document.activeElement === contactButton;
-      setContactOpen(false, !desktopContact.matches && activeLink);
-      if (desktopContact.matches && activeButton) contactLinks.querySelector('a').focus();
-    });
-  }
+  contactButton.addEventListener('click', () => {
+    setContactOpen(contactButton.getAttribute('aria-expanded') !== 'true');
+  });
 
+  const dismissOutside = (target) => {
+    if (!contactWrapper.contains(target)) setContactOpen(false);
+    else if (!wechatRow?.contains(target)) setWechatOpen(false);
+  };
+  document.addEventListener('click', (event) => dismissOutside(event.target));
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || event.repeat || event.defaultPrevented) return;
+    if (wechatPopover && !wechatPopover.hidden) {
+      event.preventDefault();
+      setWechatOpen(false);
+    } else if (contactWrapper.classList.contains('is-open')) {
+      event.preventDefault();
+      setContactOpen(false);
+      contactButton.focus();
+    }
+  });
+
+  let desktopLayout = desktopContact.matches;
+  const syncContactLayout = (focused) => {
+    if (desktopLayout === desktopContact.matches) return;
+    desktopLayout = desktopContact.matches;
+    setContactOpen(false);
+    if (!desktopLayout && contactLinks.contains(focused)) contactButton.focus();
+    if (desktopLayout && focused === contactButton) contactLinks.querySelector('a, button')?.focus();
+  };
+  contactWrapper.addEventListener('focusout', (event) => {
+    // Hiding a control at the breakpoint can blur it before matchMedia fires.
+    if (!event.relatedTarget) syncContactLayout(event.target);
+    dismissOutside(event.relatedTarget);
+  });
+  desktopContact.addEventListener('change', () => syncContactLayout(document.activeElement));
 })();

@@ -14,7 +14,7 @@
     margin-top: 1em;
   }
 
-  @include breakpoint($large) {
+  @media (min-width: $large) {
     --sidebar-top: calc(var(--masthead-height, 65px) + 1.25rem);
     position: sticky;
     top: var(--sidebar-top);
@@ -52,7 +52,7 @@
   vertical-align: top;
   width: 36px;
 
-  @include breakpoint($large) {
+  @media (min-width: $large) {
     display: block;
     width: auto;
     height: auto;
@@ -67,7 +67,7 @@
     border-radius: var(--global-radius-panel);
     background: var(--global-surface-raised-color);
 
-    @include breakpoint($large) {
+    @media (min-width: $large) {
       width: 100%;
       max-width: 175px;
       height: auto;
@@ -84,7 +84,7 @@
   padding-right: 25px;
   line-height: 1;
 
-  @include breakpoint($large) {
+  @media (min-width: $large) {
     display: block;
     width: 100%;
     padding-left: 0;
@@ -95,7 +95,7 @@
 .author__name {
   margin: 0;
 
-  @include breakpoint($large) {
+  @media (min-width: $large) {
     margin-top: 10px;
     margin-bottom: 10px;
   }
@@ -107,7 +107,7 @@
 
 .sidebar .author__desktop {
   display: none;
-  @include breakpoint($large) {
+  @media (min-width: $large) {
     display: grid;
   }
 }
@@ -115,7 +115,7 @@
 .author__pronouns {
   margin: 0;
 
-  @include breakpoint($large) {
+  @media (min-width: $large) {
     margin-top: 10px;
     margin-bottom: 10px;
   }
@@ -124,7 +124,7 @@
 .author__bio {
   margin: 0;
 
-  @include breakpoint($large) {
+  @media (min-width: $large) {
     margin-top: 10px;
     margin-bottom: 20px;
   }
@@ -146,7 +146,7 @@
     }
   }
 
-  @include breakpoint($large) {
+  @media (min-width: $large) {
     display: block;
   }
 
@@ -155,7 +155,7 @@
     border-radius: var(--global-radius-control);
     cursor: pointer;
 
-    @include breakpoint($large) {
+    @media (min-width: $large) {
       display: none;
     }
 
@@ -182,7 +182,7 @@
   box-shadow: var(--global-shadow-overlay);
   cursor: default;
 
-  @include breakpoint($large) {
+  @media (min-width: $large) {
     display: block;
     position: relative;
     min-width: 0;
@@ -206,7 +206,7 @@
     border-color: var(--global-border-color) transparent;
     z-index: 0;
 
-    @include breakpoint($large) {
+    @media (min-width: $large) {
       display: none;
     }
   }
@@ -223,7 +223,7 @@
     border-color: var(--global-surface-overlay-color) transparent;
     z-index: 1;
 
-    @include breakpoint($large) {
+    @media (min-width: $large) {
       display: none;
     }
   }

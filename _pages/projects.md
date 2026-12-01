@@ -60,7 +60,7 @@ A survey paper [*Learning-Based Motion Control for Electric Vehicles: A Review f
 
 **Results & Demonstrations.**
 
-- Multiple journal papers have been published in *IEEE Transactions on Industrial Informatics* and *IEEE Transactions on Instrumentation and Measurement*.
+- Multiple journal papers have been published in [*IEEE Transactions on Industrial Informatics*]({{ base_path }}/publication/particle-hybrid-filter/) and [*IEEE Transactions on Instrumentation and Measurement*]({{ base_path }}/publication/adaptive-momentum-filter/).
 - My undergraduate thesis on zonotopic state estimation for time-delay systems was recognized as an Outstanding Undergraduate Thesis.
 
 </div>

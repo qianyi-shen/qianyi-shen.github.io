@@ -10,8 +10,15 @@ description: "My photographs from the Chinese Grand Prix, Auto Shanghai, and eve
 
 <div class="academic-page academic-gallery">
 
+  <nav class="gallery-nav" aria-label="Gallery sections">
+    <a href="#motorsport">Motorsport</a>
+    <a href="#chinese-grand-prix">Chinese GP</a>
+    <a href="#auto-shanghai">Auto Shanghai</a>
+    <a href="#tracy-hua">Tracy Hua / <span lang="zh-CN">翠花</span></a>
+  </nav>
+
   <section class="academic-page__section gallery-section" aria-labelledby="motorsport">
-    <h1 id="motorsport">Motorsport</h1>
+    <h1 id="motorsport" tabindex="-1">Motorsport</h1>
     <div class="gallery-grid gallery-grid--motorsport">
       <img src="{{ base_path }}/images/mclaren.jpg" srcset="{{ base_path }}/images/mclaren-600.jpg 600w, {{ base_path }}/images/mclaren-900.jpg 900w, {{ base_path }}/images/mclaren.jpg 1200w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 767px) calc((100vw - 72px) / 3), (max-width: 1120px) calc((100vw - 81px) / 3), 347px" width="1200" height="675" alt="McLaren Formula One car" loading="eager" decoding="async">
       <img src="{{ base_path }}/images/lh44.jpg" srcset="{{ base_path }}/images/lh44-600.jpg 600w, {{ base_path }}/images/lh44-900.jpg 900w, {{ base_path }}/images/lh44.jpg 1200w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 767px) calc((100vw - 72px) / 3), (max-width: 1120px) calc((100vw - 81px) / 3), 347px" width="1200" height="675" alt="Lewis Hamilton racing" loading="eager" decoding="async">
@@ -27,7 +34,7 @@ description: "My photographs from the Chinese Grand Prix, Auto Shanghai, and eve
   </section>
 
   <section class="academic-page__section gallery-section" aria-labelledby="chinese-grand-prix">
-    <h1 id="chinese-grand-prix">2025 Formula One Chinese Grand Prix</h1>
+    <h1 id="chinese-grand-prix" tabindex="-1">2025 Formula One Chinese Grand Prix</h1>
 
     <figure class="gallery-photo gallery-photo--lead">
       <img src="{{ base_path }}/images/gallery/shanghai-gp-ferrari-checks.jpg" srcset="{{ base_path }}/images/gallery/shanghai-gp-ferrari-checks-600.jpg 600w, {{ base_path }}/images/gallery/shanghai-gp-ferrari-checks-900.jpg 900w, {{ base_path }}/images/gallery/shanghai-gp-ferrari-checks.jpg 1600w" sizes="(max-width: 1120px) calc(100vw - 2rem), 1084px" width="1600" height="900" alt="Hamilton's number 44 Ferrari surrounded by team members and officials during post-race checks in Shanghai" loading="lazy" decoding="async">
@@ -58,7 +65,7 @@ description: "My photographs from the Chinese Grand Prix, Auto Shanghai, and eve
   </section>
 
   <section class="academic-page__section gallery-section gallery-section--cars" aria-labelledby="auto-shanghai">
-    <h1 id="auto-shanghai">Auto Shanghai 2025</h1>
+    <h1 id="auto-shanghai" tabindex="-1">Auto Shanghai 2025</h1>
     <div class="gallery-section__intro">
       <p>I like stylish, old-school designs.</p>
       <p>Although my research focuses on intelligent vehicles, I believe the engineering ingenuity and design philosophy behind classic cars are timeless.</p>
@@ -82,7 +89,7 @@ description: "My photographs from the Chinese Grand Prix, Auto Shanghai, and eve
   </section>
 
   <section class="academic-page__section gallery-section gallery-section--cat" aria-labelledby="tracy-hua">
-    <h1 id="tracy-hua">Tracy Hua / 翠花</h1>
+    <h1 id="tracy-hua" tabindex="-1">Tracy Hua / 翠花</h1>
     <div class="gallery-feature">
       <div class="gallery-feature__content">
         <p>Tracy Hua (翠花) is the superstar of our family. Born in March 2022, she gets a section of this website all to herself.</p>

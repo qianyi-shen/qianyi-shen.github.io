@@ -34,11 +34,9 @@ $caption-font-family        : $serif;
    Breakpoints
    ========================================================================== */
 
-@include breakpoint-set("to ems", true);
-
-$small                      : 600px !default;
-$medium                     : 768px !default;
-$large                      : 925px !default;
+$small                      : 37.5em !default;
+$medium                     : 48em !default;
+$large                      : 57.8125em !default;
 
 /* ==========================================================================
    BRAND COLORS

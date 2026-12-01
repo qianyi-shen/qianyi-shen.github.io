@@ -10,7 +10,7 @@ excerpt: "Zonotopic filtering and particle swarm optimization work together to e
 venue: "IEEE Transactions on Industrial Informatics"
 paperurl: "https://ieeexplore.ieee.org/abstract/document/11417933"
 paper_label: "Publisher"
-bibliography: "pp. 1–11"
+bibliography: "22(6): 5138–5148"
 bibtexurl: "/files/particle-hybrid-filter.bib"
 ---
 

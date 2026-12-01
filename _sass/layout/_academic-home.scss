@@ -134,7 +134,7 @@
   font-size: var(--editorial-small-size);
 }
 
-@include breakpoint(max-width $small) {
+@media (max-width: $small) {
   .academic-home__intro {
     padding: 0.1rem 0 0.1rem 0.85rem;
     margin-bottom: 1.25rem;

@@ -4,11 +4,10 @@ layout: default
 
 {% include sidebar-state.html %}
 
-<div id="main" class="{% if has_sidebar %}layout--has-sidebar{% else %}layout--no-sidebar layout--reading{% if page.collection == 'posts' or page.collection == 'publications' %} layout--article{% endif %}{% endif %}" role="main">
+<div id="main" class="{% if has_sidebar %}layout--has-sidebar{% else %}layout--reading{% if page.collection == 'posts' or page.collection == 'publications' %} layout--article{% endif %}{% endif %}" role="main">
   {% include sidebar.html %}
 
   <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
-    {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
     {% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
     {% if page.date and page.date_precision != 'year' and page.publication_status != "submitted" %}<meta itemprop="datePublished" content="{{ page.date | date_to_xmlschema }}">{% endif %}
     {% if page.modified %}<meta itemprop="dateModified" content="{{ page.modified | date_to_xmlschema }}">{% endif %}
